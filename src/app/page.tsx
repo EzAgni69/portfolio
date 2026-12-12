@@ -181,7 +181,7 @@ export default function PortfolioPage() {
             ))}
             <div className="flex items-center space-x-2 ml-4 pl-4 border-l border-gray-300 dark:border-gray-600">
               <motion.a
-                href="https://github.com/NiMs-TG10"
+                href="https://github.com/EzAgni69"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"

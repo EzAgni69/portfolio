@@ -36,7 +36,8 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Nishant Mehta, a Full Stack Developer specializing in React and Next.js",
   icons: {
-    icon: "favicon.png",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "192x192" }],
+    apple: "/icon.png",
   },
 };
 

@@ -19,7 +19,7 @@ export function Footer() {
           </h2>
           <div className="flex justify-center space-x-6 mb-8">
             <motion.a
-              href="https://github.com/NiMs-TG10"
+              href="https://github.com/EzAgni69"
               target="_blank"
               rel="noopener noreferrer"
               className="p-4 bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-[#3B82F6] hover:text-white transition-all duration-300"

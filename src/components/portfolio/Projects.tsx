@@ -119,7 +119,7 @@ export function Projects({ projects, onProjectClick }: ProjectsProps) {
                 exit={{ opacity: 0, y: -30 }}
                 transition={{
                   duration: 0.5,
-                  delay: index * 0.08,
+                  delay: Math.min(index, 6) * 0.05,
                   ease: calmEase,
                 }}
               >

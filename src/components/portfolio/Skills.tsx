@@ -86,9 +86,6 @@ export function Skills() {
   // Convert the object of skills into an array of [key, value] pairs
   const skillCategories = Object.entries(skillsByCategory);
 
-  // Variable to track the total index for staggered animation across all categories
-  let globalSkillIndex = 0;
-
   return (
     <section id="skills" className="max-w-7xl mx-auto px-6 py-20 relative">
       {/* Title Section */}
@@ -112,7 +109,7 @@ export function Skills() {
 
       {/* Categories and Skills Section */}
       <div className="space-y-20">
-        {skillCategories.map(([categoryKey, skillsArray], categoryIndex) => (
+        {skillCategories.map(([categoryKey, skillsArray]) => (
           <div key={categoryKey} className="group/category">
             {/* Category Title */}
             <motion.h3
@@ -128,10 +125,6 @@ export function Skills() {
             {/* Skills Grid */}
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-6">
               {skillsArray.map((skill, localIndex) => {
-                // Use the global index for a continuous staggered animation delay
-                const currentGlobalIndex = globalSkillIndex;
-                globalSkillIndex += 1; // Increment for the next skill
-
                 // Logic to handle the case where 'name' is missing, like in the TypeScript entry
                 const skillName =
                   skill.name ||
@@ -145,11 +138,11 @@ export function Skills() {
                     className="flex flex-col h-32 items-center justify-center p-4 rounded-lg bg-white/80 dark:bg-gray-900/80 shadow-md transition-[box-shadow,background-color] hover:shadow-lg hover:bg-white/80 dark:hover:bg-gray-800/80 cursor-pointer group"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true, amount: 0.1 }}
                     transition={{
-                      duration: 0.5,
-                      // The delay uses the current global index for a staggered effect
-                      delay: currentGlobalIndex * 0.04,
+                      duration: 0.35,
+                      // Stagger only within a row so no card waits long to appear
+                      delay: (localIndex % 8) * 0.03,
                       ease: "easeOut",
                     }}
                   >
@@ -158,6 +151,7 @@ export function Skills() {
                       alt={skillName}
                       width={60}
                       height={60}
+                      unoptimized={skillLogo.endsWith(".svg")}
                       className="mb-2 h-10 w-auto md:h-12 object-contain filter group-hover:scale-110 transition-transform"
                     />
                     <span className="text-xs sm:text-sm font-medium text-center mt-2 text-gray-700 dark:text-gray-300">
